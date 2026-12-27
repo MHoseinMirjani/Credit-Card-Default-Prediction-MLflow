@@ -1,0 +1,14 @@
+artifact_uri: file:///D:/Users/Hosein/Desktop/%D8%AA%D9%88%D8%B3%D8%B9%D9%87%20%D9%81%D8%B1%D8%AF%DB%8C/DaycheAcademy/Assignment/CreditCard-MLflow/MLRuns/634531502958438263/6effebc800ba46dca75ecb2dc1f5d6a5/artifacts
+end_time: 1798401775020
+entry_point_name: ''
+experiment_id: '634531502958438263'
+lifecycle_stage: active
+run_id: 6effebc800ba46dca75ecb2dc1f5d6a5
+run_name: AdaBoostClassifier - 01
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1798401774884
+status: 3
+tags: []
+user_id: Hosein

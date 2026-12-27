@@ -1,0 +1,33 @@
+{
+  "runner_up": "GradientBoostingClassifier",
+  "test_auc_lower95": 0.7797802952102951,
+  "test_auc_upper95": 0.8083575059050283,
+  "test_auc_difference": 0.00246989592604252,
+  "difference_lower95": -0.0007112662473950038,
+  "difference_upper95": 0.005714119786727178,
+  "bootstrap_samples": 2000,
+  "selected": "HistGradientBoostingClassifier",
+  "selection": "Mean ROC AUC, 5-fold stratified training CV",
+  "source_target": "default.payment.next.month",
+  "model_target": "paid_next_month = 1 - default.payment.next.month",
+  "classes": {
+    "0": "unpaid / default",
+    "1": "paid / no default"
+  },
+  "rows": 30000,
+  "features": 23,
+  "seed": 42,
+  "train": 24000,
+  "test": 6000,
+  "train_unpaid": 5309,
+  "test_unpaid": 1327,
+  "data_sha256": "a0f0ab49d6326671d6cd83be5c88dcf18007025fe9a53ecd699119c871176ca1",
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "model_run_id": "fd88dd40e1e94d7fac34aa60872081a9",
+  "algorithms": 11,
+  "grid_candidates": 72,
+  "cv_fits": 360,
+  "oof_threshold_unpaid": 0.25785917926499025,
+  "oof_f1_unpaid": 0.5448383733055266,
+  "default_threshold_unpaid": 0.5
+}

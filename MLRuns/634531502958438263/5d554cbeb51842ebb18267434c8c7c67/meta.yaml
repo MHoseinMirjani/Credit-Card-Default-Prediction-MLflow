@@ -1,0 +1,14 @@
+artifact_uri: file:///D:/Users/Hosein/Desktop/%D8%AA%D9%88%D8%B3%D8%B9%D9%87%20%D9%81%D8%B1%D8%AF%DB%8C/DaycheAcademy/Assignment/CreditCard-MLflow/MLRuns/634531502958438263/5d554cbeb51842ebb18267434c8c7c67/artifacts
+end_time: 1798401907581
+entry_point_name: ''
+experiment_id: '634531502958438263'
+lifecycle_stage: active
+run_id: 5d554cbeb51842ebb18267434c8c7c67
+run_name: GradientBoostingClassifier
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1798401212731
+status: 3
+tags: []
+user_id: Hosein

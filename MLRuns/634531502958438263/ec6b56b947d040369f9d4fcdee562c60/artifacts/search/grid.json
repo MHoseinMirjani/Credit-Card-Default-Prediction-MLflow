@@ -1,0 +1,11 @@
+{
+  "clf__n_neighbors": [
+    31,
+    101,
+    251
+  ],
+  "clf__weights": [
+    "uniform",
+    "distance"
+  ]
+}

@@ -1,0 +1,14 @@
+artifact_uri: file:///D:/Users/Hosein/Desktop/%D8%AA%D9%88%D8%B3%D8%B9%D9%87%20%D9%81%D8%B1%D8%AF%DB%8C/DaycheAcademy/Assignment/CreditCard-MLflow/MLRuns/634531502958438263/e81b012617df4bd1832fb35e036eeac7/artifacts
+end_time: 1798401784575
+entry_point_name: ''
+experiment_id: '634531502958438263'
+lifecycle_stage: active
+run_id: e81b012617df4bd1832fb35e036eeac7
+run_name: DecisionTreeClassifier - 05
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1798401784382
+status: 3
+tags: []
+user_id: Hosein

@@ -1,0 +1,14 @@
+artifact_uri: file:///D:/Users/Hosein/Desktop/%D8%AA%D9%88%D8%B3%D8%B9%D9%87%20%D9%81%D8%B1%D8%AF%DB%8C/DaycheAcademy/Assignment/CreditCard-MLflow/MLRuns/634531502958438263/111a9c5ce7ca40a2ae75ad9a2c3bc5f6/artifacts
+end_time: 1798401805911
+entry_point_name: ''
+experiment_id: '634531502958438263'
+lifecycle_stage: active
+run_id: 111a9c5ce7ca40a2ae75ad9a2c3bc5f6
+run_name: GaussianNB - 01
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1798401805670
+status: 3
+tags: []
+user_id: Hosein

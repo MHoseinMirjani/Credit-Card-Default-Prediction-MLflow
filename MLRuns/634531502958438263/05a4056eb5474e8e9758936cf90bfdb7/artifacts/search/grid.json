@@ -1,0 +1,10 @@
+{
+  "clf__n_estimators": [
+    60,
+    120
+  ],
+  "clf__learning_rate": [
+    0.5,
+    1.0
+  ]
+}

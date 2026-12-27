@@ -1,0 +1,56 @@
+<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>پیش‌بینی پرداخت ماه بعد | مقایسۀ ۱۱ الگوریتم</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f6f7;color:#152e43;font:15px/1.9 Tahoma,Arial,sans-serif}
+main{width:min(1120px,94%);margin:28px auto}header,section{border-radius:18px;padding:24px 30px;margin:18px 0}
+header{background:#122f43;color:white}header small{color:#8fdbca;letter-spacing:1px}h1,h2,p{margin:0 0 8px}h1{font-size:clamp(23px,3vw,32px)}h2{font-size:20px}
+header p{color:#e0eaef}section{background:white;border:1px solid #dfe7ea}bdi,code,td.latin{font-family:Arial,sans-serif;direction:ltr}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}.cards div{padding:10px 16px;border-radius:12px;background:#224256}
+.cards b{display:block;color:#9be5d2;font-size:23px}.tablebox{overflow:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;white-space:nowrap}td,th{padding:9px 10px;text-align:center;border-bottom:1px solid #e6eced}th{font-size:13px;color:#40596b;background:#f2f6f8}
+tr:first-child td{background:#e0f6ee;color:#005947;font-weight:bold}td.latin{text-align:left;font-size:14px}
+.note,footer{font-size:13px;color:#526878}footer{padding:0 14px}a{color:#006d65}input,button{accent-color:#006c5b;cursor:pointer}
+button{color:#10665a;background:white;border:1px solid #86b8b2;border-radius:8px;padding:8px 14px;font:inherit;font-size:14px}
+button.active{background:#006c5b;color:white}input{width:100%;direction:ltr;margin:16px 0}
+.tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.tools strong{margin-inline-end:auto}
+.panels{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}.box{padding:16px;border:1px solid #dde7e8;border-radius:12px}
+.bar{display:flex;overflow:hidden;height:13px;border-radius:10px;background:#e1e9ed;margin:10px 0}.bar span{background:#038875}.bad span{background:#cc6436}
+figure{margin:12px 0 0;color:#315266}#why{background:#f1f7f7;padding:12px;border-radius:8px}
+@media(max-width:730px){header,section{padding:16px}.cards{grid-template-columns:1fr 1fr}.cards div{padding:9px}.panels{grid-template-columns:1fr}td,th{padding:7px}.tools strong{width:100%}}
+@media print{body{background:white}main{width:100%;margin:0}section,header{padding:12px;break-inside:avoid}*{print-color-adjust:exact}button,input{display:none}td,th{padding:4px}body{font-size:12px}}
+</style>
+<main><header><small dir="ltr">UCI CREDIT CARD &nbsp; / &nbsp; GRID SEARCH CV</small>
+<h1>چه کسانی ماه بعد پرداخت نمی‌کنند؟</h1>
+<p>مدل <bdi id="best"></bdi> در اعتبارسنجی پنج‌بخشی بالاترین میانگین <bdi>ROC-AUC</bdi> را به دست آورد.</p>
+<div class="cards"><div>مشتری در آزمون<b>۶٬۰۰۰</b></div><div>عدم پرداخت واقعی<b id="unpaid"></b></div><div>ROC-AUC آزمون<b id="auc"></b></div><div>صحت در آستانۀ ۰٫۵<b id="acc"></b></div></div></header>
+<section><h2>اثر تغییر آستانۀ هشدار</h2>
+<p>اگر احتمال پیش‌بینی‌شدۀ عدم پرداخت به آستانه برسد یا از آن بیشتر شود، مدل هشدار می‌دهد. با جابه‌جایی نوار، تعداد افراد هر گروه را در آزمون ببینید.</p>
+<div class="tools"><strong>آستانۀ عدم پرداخت &nbsp; <bdi id="cut"></bdi></strong><button id="std">آستانۀ ۰٫۵</button><button id="tuned">بیشترین F1 در آموزش</button></div>
+<input id="slider" type="range" min="0" max="100" step="1" value="50" aria-label="آستانۀ احتمال عدم پرداخت">
+<div class="panels"><div class="box">عدم پرداخت‌های شناسایی‌شده <b id="hit"></b><div class="bar"><span id="hitbar"></span></div><div id="miss"></div></div>
+<div class="box">هشدارهای اشتباه <b id="false"></b><div class="bar bad"><span id="falsebar"></span></div><div id="right"></div></div></div>
+<p id="why" aria-live="polite"></p><div class="note">آستانۀ دوم با پیش‌بینی‌های خارج از هر بخش آموزش انتخاب شده است. جابه‌جایی نوار صرفاً برای بررسی حساسیت نتایج آزمون است.</div></section>
+<section><h2>رتبه‌بندی ۱۱ الگوریتم</h2>
+<p class="note">رتبه بر اساس میانگین ROC-AUC در اعتبارسنجی است. ستون‌های آزمون با آستانۀ ثابت ۰٫۵ محاسبه شده‌اند و با تغییر نوار بالا ثابت می‌مانند. رویداد مورد بررسی در سه ستون آخر، عدم پرداخت است.</p>
+<div class="tablebox"><table><thead><tr><th>رتبه</th><th>الگوریتم</th><th>تعداد تنظیمات</th><th>AUC اعتبارسنجی</th><th>AUC آزمون</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>F1</th></tr></thead><tbody id="rows"></tbody></table></div>
+<figure id="paired"></figure><figure>اگر برای همۀ مشتریان «پرداخت» پیش‌بینی کنیم، صحت به <b id="base"></b> می‌رسد و هیچ مورد عدم پرداخت شناسایی نمی‌شود.</figure>
+<p class="note">صحت (Accuracy) سهم کل پیش‌بینی‌های درست است. دقت هشدارها (Precision) سهم هشدارهای درست از کل هشدارها و نرخ کشف (Recall) سهم نکول‌های شناسایی‌شده از کل نکول‌های واقعی است. F1 میانگین توافقی این دو نرخ است.</p></section>
+<section><h2>روش اجرا و محدودیت‌ها</h2>
+<p>از ۳۰٬۰۰۰ مشتری، ۲۴٬۰۰۰ نفر با حفظ نسبت کلاس‌ها به آموزش اختصاص یافتند. شناسه حذف شد. تبدیل‌های ۲۳ ویژگی در هر بخش آموزش برازش شدند. در مجموع <b id="grids"></b> ترکیب پارامتر بررسی شد. پس از تعیین برنده، هر مدل با بهترین تنظیمات خودش روی آزمون ارزیابی شد.</p>
+<p>در <a href="https://archive.ics.uci.edu/dataset/350/default+of+credit+card+clients">تعریف UCI</a> عدد ۱ به معنی نکول است. در این پروژه برچسب را معکوس کردیم تا ۰ به معنی نکول و ۱ به معنی عدم نکول باشد. عدم نکول لزوماً تسویۀ کامل مانده‌حساب نیست.</p>
+<p class="note">داده‌ها به مشتریان تایوان در سال ۲۰۰۵ مربوط‌اند. آزمون تصادفی روی همین مجموعه انجام شده است. این ارزیابی تعمیم مدل به دوره‌ها یا جمعیت‌های دیگر و برابری عملکرد بین گروه‌ها را اثبات نمی‌کند.</p></section>
+<footer>منبع داده &nbsp; <bdi>Yeh, I. (2009). Default of Credit Card Clients. UCI Machine Learning Repository. DOI: 10.24432/C55S3H.</bdi></footer></main>
+<script>
+const d=__INFO__, el=id=>document.getElementById(id), write=(id,v)=>el(id).textContent=v;
+const n=(x,k=0)=>x.toLocaleString("fa-IR",{maximumFractionDigits:k,minimumFractionDigits:k}), pct=x=>n(100*x,1)+"٪";
+write("best",d.best);write("unpaid",n(d.unpaid));write("auc",n(d.rows[0].test_auc,4));write("acc",pct(d.rows[0].test_accuracy));write("base",pct(d.paid/(d.paid+d.unpaid)));write("grids",n(d.grids));
+for(const r of d.rows){const tr=el("rows").insertRow();[n(r.rank),r.algorithm,n(r.candidates),n(r.cv_auc,4),n(r.test_auc,4),pct(r.test_accuracy),pct(r.test_precision_unpaid),pct(r.test_recall_unpaid),n(r.test_f1_unpaid,3)].forEach((value,i)=>{const cell=tr.insertCell();cell.textContent=value;if(i===1)cell.className="latin"})}
+write('paired','اختلاف AUC آزمون مدل اول و دومِ اعتبارسنجی برابر '+n(d.difference,4)+' بود. بازۀ ۹۵٪ این اختلاف با ۲٬۰۰۰ بار بازنمونه‌گیری زوجی از آزمون، از '+n(d.low,4)+' تا '+n(d.high,4)+' است.'+((d.low<=0&&d.high>=0)?' چون بازه شامل صفر است، برتری قطعی یکی از این دو مدل از این آزمون به دست نمی‌آید.':''));
+function draw(i){
+const [a,b]=d.counts[i],t=i===101?d.cut:i/100;el("slider").value=Math.round(t*100);
+write("cut",n(t,i===101?5:2));write("hit",n(a)+" از "+n(d.unpaid));write("false",n(b)+" از "+n(d.paid));
+el("hitbar").style.width=100*a/d.unpaid+"%";el("falsebar").style.width=100*b/d.paid+"%";
+write("miss",n(d.unpaid-a)+" مورد عدم پرداخت از دست رفت.");write("right",n(d.paid-b)+" مورد پرداخت به‌درستی پیش‌بینی شد.");
+write("why","نرخ کشف "+pct(a/d.unpaid)+"   |   دقت هشدارها "+(a+b?pct(a/(a+b)):"بدون هشدار")+"   |   صحت کل "+pct((a+d.paid-b)/(d.unpaid+d.paid))+"   |   F1 برابر "+n(2*a/(a+b+d.unpaid),3));
+el("std").classList.toggle("active",i===50);el("tuned").classList.toggle("active",i===101)}
+el("std").onclick=()=>draw(50);el("tuned").onclick=()=>draw(101);el("slider").oninput=e=>draw(+e.target.value);draw(50)
+</script></html>

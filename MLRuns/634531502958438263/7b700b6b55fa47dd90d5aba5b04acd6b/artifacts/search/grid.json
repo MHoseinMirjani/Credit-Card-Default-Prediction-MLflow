@@ -1,0 +1,14 @@
+{
+  "clf__max_depth": [
+    12,
+    null
+  ],
+  "clf__min_samples_leaf": [
+    3,
+    12
+  ],
+  "clf__max_features": [
+    "sqrt",
+    0.5
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "clf__shrinkage": [
+    null,
+    "auto",
+    0.01,
+    0.1
+  ]
+}

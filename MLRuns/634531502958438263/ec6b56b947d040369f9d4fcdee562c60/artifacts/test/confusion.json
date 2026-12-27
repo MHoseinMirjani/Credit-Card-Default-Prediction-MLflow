@@ -1,0 +1,18 @@
+{
+  "order": [
+    "0 unpaid",
+    "1 paid"
+  ],
+  "rows": "actual",
+  "columns": "predicted",
+  "matrix": [
+    [
+      289,
+      1038
+    ],
+    [
+      118,
+      4555
+    ]
+  ]
+}

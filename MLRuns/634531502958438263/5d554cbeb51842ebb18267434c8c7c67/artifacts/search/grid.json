@@ -1,0 +1,11 @@
+{
+  "clf__n_estimators": [
+    80,
+    150
+  ],
+  "clf__max_depth": [
+    2,
+    3,
+    4
+  ]
+}

@@ -1,0 +1,14 @@
+artifact_uri: file:///D:/Users/Hosein/Desktop/%D8%AA%D9%88%D8%B3%D8%B9%D9%87%20%D9%81%D8%B1%D8%AF%DB%8C/DaycheAcademy/Assignment/CreditCard-MLflow/MLRuns/634531502958438263/efc031b11797457a877e14c5d4e4868c/artifacts
+end_time: 1798401716430
+entry_point_name: ''
+experiment_id: '634531502958438263'
+lifecycle_stage: active
+run_id: efc031b11797457a877e14c5d4e4868c
+run_name: ExtraTreesClassifier - 07
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1798401716130
+status: 3
+tags: []
+user_id: Hosein

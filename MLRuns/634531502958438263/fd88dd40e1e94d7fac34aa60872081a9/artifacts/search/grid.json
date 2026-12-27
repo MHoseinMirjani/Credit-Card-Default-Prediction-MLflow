@@ -1,0 +1,15 @@
+{
+  "clf__max_leaf_nodes": [
+    7,
+    15,
+    31
+  ],
+  "clf__learning_rate": [
+    0.04,
+    0.08
+  ],
+  "clf__l2_regularization": [
+    1.0,
+    10.0
+  ]
+}

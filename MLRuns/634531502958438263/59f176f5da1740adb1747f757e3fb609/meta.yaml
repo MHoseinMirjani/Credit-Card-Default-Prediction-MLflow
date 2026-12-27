@@ -1,0 +1,14 @@
+artifact_uri: file:///D:/Users/Hosein/Desktop/%D8%AA%D9%88%D8%B3%D8%B9%D9%87%20%D9%81%D8%B1%D8%AF%DB%8C/DaycheAcademy/Assignment/CreditCard-MLflow/MLRuns/634531502958438263/59f176f5da1740adb1747f757e3fb609/artifacts
+end_time: 1798401796309
+entry_point_name: ''
+experiment_id: '634531502958438263'
+lifecycle_stage: active
+run_id: 59f176f5da1740adb1747f757e3fb609
+run_name: LogisticRegression - 01
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1798401796171
+status: 3
+tags: []
+user_id: Hosein

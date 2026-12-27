@@ -1,0 +1,14 @@
+artifact_uri: file:///D:/Users/Hosein/Desktop/%D8%AA%D9%88%D8%B3%D8%B9%D9%87%20%D9%81%D8%B1%D8%AF%DB%8C/DaycheAcademy/Assignment/CreditCard-MLflow/MLRuns/634531502958438263/13ffe2d5274c44d9bb5a82b0a3e1f6a8/artifacts
+end_time: 1798401801763
+entry_point_name: ''
+experiment_id: '634531502958438263'
+lifecycle_stage: active
+run_id: 13ffe2d5274c44d9bb5a82b0a3e1f6a8
+run_name: LinearDiscriminantAnalysis - 02
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1798401801613
+status: 3
+tags: []
+user_id: Hosein
